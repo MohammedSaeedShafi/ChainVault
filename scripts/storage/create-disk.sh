@@ -4,7 +4,7 @@ set -euo pipefail
 
 #SSD details
 DISK_NAME="storage.raw"
-DISK_SIZE=64M
+DISK_SIZE=64000000
 DISK_FORMAT="raw"
 
 #Directories for reproducing in different devices
