@@ -11,3 +11,16 @@ with open("doctors.csv","w",newline="") as file:
      first_name=random.choice(first_names)
      last_name=random.choice(last_names)
      writer.writerow([doctor_id,first_name,last_name])
+
+with open("patients.csv","w",newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["patient_id","first_name","last_name","birthdate"])
+    for number in range(1,501):
+      patient_id = f"P{number:03}"
+      first_name=random.choice(first_names)
+      last_name=random.choice(last_names)
+      year = random.randint(1965,2015)
+      month = random.randint(1,12)
+      day = random.randint(1,28)
+      birthdate = f"{year}-{month:02}-{day:02}"
+      writer.writerow([patient_id,first_name,last_name,birthdate])
