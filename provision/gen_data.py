@@ -4,6 +4,7 @@ random.seed(12)
 first_names=["lena","mary","jerry","dona","jeni","schon","kenna","liya","christy","sandra","miya","shiji","noby","jordan","lal","deepu","sanju","anju","lavanya","diya"]
 last_names=["renil","vishnu","akash","thej","kiran","arjun","arun","nelson","shyam","binoj","binu","roy","joseph","jose","tomy","thomas","vinayak","sam","shiv","raj"]
 purposes=["headache","fever","backpain","dental_issues","vomiting","cough","throat_pain","stomach_pain"]
+notes=["take rest for 1 week","take prescribed medicine","avoid trips","see specialist doctor","come after 3 days","need further examination","take lab test","becoming better"]
 with open("doctors.csv","w",newline="") as file:
     writer = csv.writer(file)
     writer.writerow(["doctor_id","first_name","last_name"])
@@ -39,3 +40,17 @@ with open("appointments.csv","w",newline="") as file:
       day = random.randint(1,28)
       result_date = f"{year}-{month:02}-{day:02}"
       writer.writerow([appointment_id,patient_id,doctor_id,result_date,purpose])
+
+with open("notes.csv","w",newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["note_id","patient_id","doctor_id","date","note"])
+    for number in range(1,801):
+      note_id = f"N{number:03}"
+      patient_id = f"P{random.randint(1,500):03}"
+      doctor_id = f"D{random.randint(1,12):03}"
+      note =random.choice(notes)
+      year = random.randint(2025,2026)
+      month = random.randint(1,12)
+      day = random.randint(1,28)
+      result_date = f"{year}-{month:02}-{day:02}"
+      writer.writerow([note_id,patient_id,doctor_id,result_date,note])
