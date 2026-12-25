@@ -50,7 +50,8 @@ build {
     execute_command = "echo 'chainvault' | sudo -S env {{ .Vars }} {{ .Path }}"
     scripts = [
         "provision/install_redis.sh",
-        "provision/install_postgres.sh"
+        "provision/install_postgres.sh",
+        "provision/provision-nfs.sh"
     ]
   }
 }
