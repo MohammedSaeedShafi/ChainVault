@@ -72,3 +72,14 @@ with open("prescriptions.csv","w",newline="") as file:
       result_date = f"{year}-{month:02}-{day:02}"
       writer.writerow([prescription_id,patient_id,doctor_id,result_date,medicine,dose])
 
+with open("sessions.csv","w",newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["session_id","doctor_id","login_time"])
+    for number in range(1,13):
+     doctor_id = f"D{number:03}"
+     session_id=f"S{random.randint(100000,999999)}"
+     hour=random.randint(7,9)
+     minute=random.randint(0,59)
+     login_time=f"{hour:02}:{minute:02}"
+     writer.writerow([session_id,doctor_id,login_time])
+
