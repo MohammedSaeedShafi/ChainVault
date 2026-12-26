@@ -1,10 +1,9 @@
 #!/bin/bash
-#Update and upgrade the system
+#Update the system
 sudo apt update
-sudo apt upgrade -y
 
 #Install postgresql.
-sudo apt install -y postgresql
+sudo DEBIAN_FRONTEND=noninteractive apt install -y postgresql
 
 #Enable postgresql start at boot
 sudo systemctl enable postgresql
