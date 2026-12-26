@@ -83,3 +83,14 @@ with open("sessions.csv","w",newline="") as file:
      login_time=f"{hour:02}:{minute:02}"
      writer.writerow([session_id,doctor_id,login_time])
 
+with open("waiting_room.csv","w",newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["waiting_id","patient_id","doctor_id","arrival_time"])
+    for number in range(1,31):
+     doctor_id = f"D{random.randint(1,12):03}"
+     waiting_id=f"W{number:03}"
+     patient_id= f"P{random.randint(1,500):03}"
+     hour=random.randint(8,11)
+     minute=random.randint(0,59)
+     arrival_time=f"{hour:02}:{minute:02}"
+     writer.writerow([waiting_id,patient_id,doctor_id,arrival_time])
