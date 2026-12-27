@@ -10,10 +10,17 @@ DISK_LABEL="CHAINVAULT"
 OUTPUT_DIR="${OUTPUT_DIR:-/srv/backup}"
 DISK_PATH="$OUTPUT_DIR/$DISK_NAME"
 
+#environment configuration
+LAB_ENV_FILE="${LAB_ENV_FILE:-/root/lab.env}"
+
 fail() {
     echo "$1" >&2
     exit 1
 }
+
+#check environment file access
+[[ -f "$LAB_ENV_FILE" && -r "$LAB_ENV_FILE" ]] ||
+    fail "Environment file missing or unreadable"
 
 #check if required tools are installed
 for tool in truncate mkfs.ext4 debugfs e2fsck mktemp stat
