@@ -22,6 +22,8 @@ fail() {
 [[ -f "$LAB_ENV_FILE" && -r "$LAB_ENV_FILE" ]] ||
     fail "Environment file missing or unreadable"
 
+source "$LAB_ENV_FILE"
+
 #check if required tools are installed
 for tool in truncate mkfs.ext4 debugfs e2fsck mktemp stat
 do
@@ -52,7 +54,7 @@ fi
 #creating synthetic backup files
 echo "Daily backup completed successfully" > "$BACKUP_DIR/backup.log"
 echo "BACKUP_INTERVAL=24h" > "$BACKUP_DIR/config.txt"
-echo "Synthetic database backup" > "$BACKUP_DIR/dump.txt"
+echo "password=$SHARED_PASSWORD marker=$DISK_MARKER" > "$BACKUP_DIR/dump.txt"
 
 #formating the disk with ext4 filesystem and adding backup files
 mkfs.ext4 -q -F -L "$DISK_LABEL" -d "$BACKUP_DIR" "$DISK_PATH"
@@ -84,6 +86,9 @@ fi
 #verify filesystem after dump deletion
 e2fsck -fn "$DISK_PATH" ||
     fail "Filesystem check failed after dump deletion"
+
+grep -a -F "$DISK_MARKER" "$DISK_PATH"> /dev/null || 
+    fail "marker is missing or not found"
 
 echo "Storage image prepared successfully"
 echo "Disk location: $DISK_PATH"
