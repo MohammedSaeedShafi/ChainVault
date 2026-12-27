@@ -40,5 +40,5 @@ ln -T "$TEMP_DISK" "$DISK_PATH"
 
 echo "Virtual disk created"
 
-
+   
 

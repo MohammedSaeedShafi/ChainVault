@@ -1,11 +1,22 @@
 #!/bin/bash
+
+#Update the system
 sudo apt update
-sudo apt upgrade -y
-sudo apt install redis-server -y
+
+#Install Redis
+sudo DEBIAN_FRONTEND=noninteractive apt install redis-server -y
+
+#Version check
 redis-server --version
 redis-cli --version
+
+#Enable and start the redis server
 sudo systemctl enable redis-server
 sudo systemctl start redis-server
+
+#Modify the redis.conf file
 sudo sed -i 's/^bind 127.0.0.1 -::1/#bind 127.0.0.1 -::1/' /etc/redis/redis.conf
 sudo sed -i 's/^protected-mode yes/protected-mode no/' /etc/redis/redis.conf
+
+#Restart Redis
 sudo systemctl restart redis-server

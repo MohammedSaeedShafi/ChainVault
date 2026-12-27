@@ -24,3 +24,8 @@ files/ca/suaseclab.de.*
 files/ca/suasploitable_ca.*
 # generated storage images
 /build/storage/
+
+# Build secrets and flags,never commit
+lab.env
+flags.txt
+build-chainvault-basic/
