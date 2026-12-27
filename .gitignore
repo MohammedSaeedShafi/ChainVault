@@ -29,3 +29,13 @@ files/ca/suasploitable_ca.*
 lab.env
 flags.txt
 build-chainvault-basic/
+
+
+#these are the clinic data that is the details of doctors,patients and appointments and we obtain it when we run gen_data.py
+doctors.csv
+patients.csv
+appointments.csv
+notes.csv
+prescriptions.csv
+sessions.csv
+waiting_room.csv

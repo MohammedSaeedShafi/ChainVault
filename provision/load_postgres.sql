@@ -1,4 +1,6 @@
+--this will make that table belong to clinic_user
 SET ROLE clinic_user;
+--deletes the old table and it creates new table so that we can run the file without any errors
 DROP TABLE IF EXISTS doctors;
 CREATE TABLE doctors (
     doctor_id TEXT PRIMARY KEY,
