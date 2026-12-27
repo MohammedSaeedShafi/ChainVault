@@ -57,4 +57,9 @@ build {
         "provision/write_flags.sh"
     ]
   }
+  provisioner "file" {
+    direction = "download"
+    source = "/tmp/flags.txt"
+    destination = "${var.output_directory}/"
+  }
 }
