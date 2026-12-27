@@ -3,7 +3,7 @@
 set -euo pipefail
 
 #to export utility tools for automation
-export PATH="$PATH:usr/sbin:/sbin"
+export PATH="$PATH:/usr/sbin:/sbin"
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DISK_PATH="$PROJECT_DIR/build/storage/storage.raw"
