@@ -27,6 +27,7 @@ if [ ! -f "$DISK_PATH" ]; then
 fi 
 
 #verify disk size
+#the first disk was created using QEMU 64M. new disk uses decimal 64 MB. Both sizes are accepted for backward compatibility.
 SIZE=$(stat -c %s -- "$DISK_PATH")
 if [ "$SIZE" -ne 64000000 ] && [ "$SIZE" -ne 67108864 ]; then
     fail "Incorrect disk size"
