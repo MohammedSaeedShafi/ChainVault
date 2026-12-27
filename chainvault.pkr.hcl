@@ -49,9 +49,12 @@ build {
     environment_vars = ["DEBIAN_FRONTEND=noninteractive"]
     execute_command = "echo 'chainvault' | sudo -S env {{ .Vars }} {{ .Path }}"
     scripts = [
+        "provision/gen_lab_env.sh",
         "provision/install_redis.sh",
         "provision/install_postgres.sh",
-        "provision/provision-nfs.sh"
+        "provision/provision-nfs.sh",
+        "provision/install_mongodb.sh",
+        "provision/write_flags.sh"
     ]
   }
 }
