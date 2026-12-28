@@ -55,6 +55,7 @@ build {
         "provision/provision-nfs.sh",
         "provision/provision-backup.sh",
         "provision/install_mongodb.sh",
+        "provision/run_backup.sh",
         "provision/write_flags.sh"
     ]
   }
