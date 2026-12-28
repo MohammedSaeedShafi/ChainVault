@@ -1,6 +1,6 @@
 #!/bin/bash
-#creates a 64 MB ext4 image and deletes the synthetic database dump, the dump holds the shared password and marker which stay recoverable
-#requires /root/lab.env (SHARED_PASSWORD, DISK_MARKER), truncate, mkfs.ext4, debugfs, e2fsck, mktemp and stat.
+#creates a 64 MB ext4 image and deletes the synthetic database dump, the dump holds the marker which stays recoverable
+#requires /root/lab.env (DISK_MARKER), truncate, mkfs.ext4, debugfs, e2fsck, mktemp and stat.
 #creates storage.raw in /srv/backup by default.
 set -euo pipefail
 
@@ -57,7 +57,12 @@ fi
 #creating synthetic backup files
 echo "Daily backup completed successfully" > "$BACKUP_DIR/backup.log"
 echo "BACKUP_INTERVAL=24h" > "$BACKUP_DIR/config.txt"
-echo "password=$SHARED_PASSWORD marker=$DISK_MARKER" > "$BACKUP_DIR/dump.txt"
+echo "Clinic confidential data" > "$BACKUP_DIR/dump.txt"
+echo "patient_id,first_name,last_name,birthdate" >> "$BACKUP_DIR/dump.txt"
+echo "P001,ben,stiff,2000-06-20" >> "$BACKUP_DIR/dump.txt"
+echo "P002,nat,stok,1998-04-15" >> "$BACKUP_DIR/dump.txt"
+echo "marker=$DISK_MARKER" >> "$BACKUP_DIR/dump.txt"
+ 
 
 #formating the disk with ext4 filesystem and adding backup files
 mkfs.ext4 -q -F -L "$DISK_LABEL" -d "$BACKUP_DIR" "$DISK_PATH"
