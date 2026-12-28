@@ -1,4 +1,7 @@
 #!/bin/bash
+#creates a 64 MB ext4 image and deletes the synthetic database dump, the dump holds the shared password and marker which stay recoverable
+#requires /root/lab.env (SHARED_PASSWORD, DISK_MARKER), truncate, mkfs.ext4, debugfs, e2fsck, mktemp and stat.
+#creates storage.raw in /srv/backup by default.
 set -euo pipefail
 
 export PATH="$PATH:/usr/sbin:/sbin"
