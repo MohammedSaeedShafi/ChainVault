@@ -53,6 +53,7 @@ build {
         "provision/install_redis.sh",
         "provision/install_postgres.sh",
         "provision/provision-nfs.sh",
+        "provision/provision-backup.sh",
         "provision/install_mongodb.sh",
         "provision/write_flags.sh"
     ]
