@@ -54,7 +54,9 @@ build {
         "provision/install_postgres.sh",
         "provision/provision-nfs.sh",
         "provision/install_mongodb.sh",
+        "provision/provision-storage.sh",
         "provision/write_flags.sh"
+        
     ]
   }
 }
