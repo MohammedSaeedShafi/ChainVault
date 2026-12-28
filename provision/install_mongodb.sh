@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+source /root/lab.env
 export DEBIAN_FRONTEND=noninteractive
 #updates the current package lists
 apt-get update
@@ -19,3 +20,12 @@ exit 1;}
 #starts mongodb after every reboot and restarts
 systemctl enable mongod
 systemctl restart mongod
+#waits for mongodb to answer
+for i in $(seq 1 30); do
+  mongosh --quiet --eval 'db.runCommand({ping:1})' >/dev/null 2>&1 && break
+  sleep 1
+done
+#if any error occurs then exit
+mongosh --quiet --eval 'db.runCommand({ping:1})' >/dev/null 2>&1||{ echo "Mongodb didn't started"; exit 1;}
+#flag insertion
+mongosh --quiet --eval "db.getSiblingDB('chainvault').secrets.updateOne({name:'flag'},{\$set:{value:'${FLAG_MONGO}'}},{upsert:true})"
