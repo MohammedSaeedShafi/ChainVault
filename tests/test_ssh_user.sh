@@ -23,3 +23,10 @@ if id -nG backup_user | grep -qw sudo; then
 else
   echo "PASS: NO SUDO RIGHTS"
 fi
+
+# check 4
+if sshd -T | grep -qi "passwordauthentication yes";  then
+  echo "PASS: PASSWORD LOGIN IS ON"
+else
+  echo "FAIL: PASSWORD LOGIN IS OFF"
+fi
