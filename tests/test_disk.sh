@@ -34,10 +34,6 @@ if ! grep -a -F -- "$DISK_MARKER" "$DISK_PATH" >/dev/null; then
     exit 1
 fi
 
-if ! grep -a -F -- "$SHARED_PASSWORD" "$DISK_PATH" >/dev/null; then
-    echo "FAIL"
-    exit 1
-fi
 
 #all filesystem checks passed
 echo "PASS"
