@@ -23,6 +23,7 @@ if __name__ == "__main__":
     result = set()
     result.update(readFile("bash", "build-kali/flags.txt"))
     result.update(readFile("suasploitable", "build-suasploitable-basic/flags.txt"))
+    result.update(readFile("suasploitable", "build-chainvault-basic/flags.txt"))
     result = list(result)
     result.sort()
     print(result)
