@@ -55,8 +55,15 @@ build {
         "provision/provision-nfs.sh",
         "provision/provision-backup.sh",
         "provision/install_mongodb.sh",
+        "provision/provision-ssh-user.sh",
+        "provision/provision-storage.sh",
         "provision/run_backup.sh",
         "provision/write_flags.sh"
     ]
+  }
+  provisioner "file" {
+    direction = "download"
+    source = "/tmp/flags.txt"
+    destination = "${var.output_directory}/"
   }
 }
