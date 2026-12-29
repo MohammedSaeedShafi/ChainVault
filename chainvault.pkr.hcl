@@ -45,6 +45,22 @@ vm_name          = "chainvault_basic.qcow2"
 build {
   sources = ["source.qemu.chainvault-basic"]
   
+  provisioner "file" {
+    source = "provision/gen_data.py"
+    destination = "/tmp/gen_data.py"
+  }
+  provisioner "file" {
+    source = "provision/load_postgres.sql"
+    destination = "/tmp/load_postgres.sql"
+  }
+  provisioner "file" {
+    source = "provision/load_mongodb.sh"
+    destination = "/tmp/load_mongodb.sh"
+  }
+  provisioner "file" {
+    source = "provision/load_redis.py"
+    destination = "/tmp/load_redis.py"
+  }
    provisioner "shell" {
     environment_vars = ["DEBIAN_FRONTEND=noninteractive"]
     execute_command = "echo 'chainvault' | sudo -S env {{ .Vars }} {{ .Path }}"
@@ -55,6 +71,7 @@ build {
         "provision/provision-nfs.sh",
         "provision/install_mongodb.sh",
         "provision/provision-storage.sh",
+        "provision/loader.sh",
         "provision/write_flags.sh"
     ]
   }
