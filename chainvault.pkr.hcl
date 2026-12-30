@@ -75,6 +75,7 @@ build {
         "provision/provision-ssh-user.sh",
         "provision/provision-storage.sh",
         "provision/loader.sh",
+        "provision/write_redis_flag.sh",
         "provision/run_backup.sh",
         "provision/write_flags.sh"
     ]
