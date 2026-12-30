@@ -17,6 +17,9 @@ apt-get -o Acquire::Retries=5 install -y percona-server-mongodb-server=8.0.40-17
 sed -i "s/^  bindIp: 127.0.0.1/  bindIp: 0.0.0.0/" /etc/mongod.conf
 grep -q "  bindIp: 0.0.0.0" /etc/mongod.conf || { echo "  bindIp: 0.0.0.0 bindIP failed";
 exit 1;}
+#mem_tuning
+mongo_conf=/etc/mongod.conf
+sed -i '/^  dbPath:/a\  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 0.5' "$mongo_conf"
 #starts mongodb after every reboot and restarts
 systemctl enable mongod
 systemctl restart mongod
