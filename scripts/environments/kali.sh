@@ -17,6 +17,11 @@ apt-get -y install fcrackzip dirsearch nuclei feroxbuster
 # Install thunderbird, filezilla and cifs-utils
 apt-get -y install thunderbird filezilla cifs-utils
 
+# Install MongoDB shell, needed to attack the server's database
+wget -q https://downloads.mongodb.com/compass/mongodb-mongosh_2.14.4_amd64.deb -O /tmp/mongosh.deb
+echo "64f0bcabf73ede5bd3d48406d74a692c48ef31f4a38bfb3937bc8c0a3796a848  /tmp/mongosh.deb" | sha256sum -c || exit 1
+apt-get install -y /tmp/mongosh.deb
+
 # Network
 mv /tmp/network.sh /opt/network.sh
 chmod a+x /opt/network.sh
