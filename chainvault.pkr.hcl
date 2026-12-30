@@ -19,6 +19,7 @@ source "qemu" "chainvault-basic" {
   cpus             = "2"
   memory           = "2048"
   accelerator      = "kvm"
+  qemuargs         = [["-cpu","host"]]
   http_directory   = "http"
   http_port_min    = "9000"
   http_port_max    = "9010"
