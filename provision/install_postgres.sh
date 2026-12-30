@@ -31,5 +31,10 @@ if ! sudo -u postgres psql -tAc "SELECT 1 FROM pg_database where datname = 'clin
 sudo -u postgres psql -c "CREATE DATABASE clinic OWNER clinic_user";
 fi
 
+#mem_tuning
+conf=/etc/postgresql/17/main/conf.d/memory.conf
+echo "shared_buffers = 128MB" >"$conf"
+echo "max_connections =50" >>"$conf"
+
 #Restart postgresql
 sudo systemctl restart postgresql
