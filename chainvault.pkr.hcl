@@ -76,8 +76,8 @@ build {
         "provision/provision-storage.sh",
         "provision/loader.sh",
         "provision/write_redis_flag.sh",
-        "provision/write_postgres_flag.sh",
         "provision/run_backup.sh",
+        "provision/write_postgres_flag.sh",
         "provision/write_flags.sh"
     ]
   }
