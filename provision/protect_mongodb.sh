@@ -7,7 +7,7 @@ set +a
 mongo_conf=/etc/mongod.conf
 #creation of user and enabling authorization
 mongosh --quiet --eval 'db.getSiblingDB("admin").createUser({
-  user: "chainvault",pwd:process.env.SHARED_PASSWORD,
+  user: "backup_user",pwd:process.env.SHARED_PASSWORD,
   roles:[{role: "readAnyDatabase",db:"admin"}]})'
 echo "security:
     authorization: enabled" >> "$mongo_conf"

@@ -10,7 +10,7 @@ echo "PASS:without credentials :access refused"
 fi
 
 #authentication enabled or not
-if mongosh --quiet --host "$ADDRESS" -u chainvault -p "$SHARED_PASSWORD" --authenticationDatabase admin --eval 'db.adminCommand({ listDatabases: 1 })' >/dev/null 2>&1; then
+if mongosh --quiet --host "$ADDRESS" -u backup_user -p "$SHARED_PASSWORD" --authenticationDatabase admin --eval 'db.adminCommand({ listDatabases: 1 })' >/dev/null 2>&1; then
 echo "PASS:authentication succeed"
 else
 echo "FAIL:authentication failed"
