@@ -10,7 +10,9 @@ mkdir -p /srv/backup
 echo "hello from the backup folder" > /srv/backup/test.txt
 
 # share the folder with everyone
-echo  "/srv/backup *(ro,sync,no_subtree_check)" >> /etc/exports
+if ! grep -q "/srv/backup" /etc/exports; then 
+echo  "/srv/backup *(ro,sync,no_subtree_check)" >>  /etc/exports 
+fi
 exportfs -ra
 
 
