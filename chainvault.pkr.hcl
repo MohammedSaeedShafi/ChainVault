@@ -78,7 +78,9 @@ build {
         "provision/write_redis_flag.sh",
         "provision/run_backup.sh",
         "provision/write_postgres_flag.sh",
-        "provision/write_flags.sh"
+        "provision/write_flags.sh",
+        "provision/protect_databases.sh",
+        "provision/protect_mongodb.sh"
     ]
   }
   provisioner "file" {
