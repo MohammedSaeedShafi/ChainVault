@@ -36,5 +36,9 @@ conf=/etc/postgresql/17/main/conf.d/memory.conf
 echo "shared_buffers = 128MB" >"$conf"
 echo "max_connections =50" >>"$conf"
 
+if ! grep -q "max_connections =50" "$conf";
+then echo "pgsql max_connections not specified:mem_tuning"
+exit 1 
+fi
 #Restart postgresql
 sudo systemctl restart postgresql
