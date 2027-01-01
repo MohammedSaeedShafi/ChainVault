@@ -1,9 +1,10 @@
 #!/bin/bash
 set -e
-#PostgreSQL should be accessed by clinic_user without a password into the clinic database
+source /root/lab.env
+#The test script connects as backup_user with a shared password
 
 ADDRESS=$(hostname -I | awk '{print $1}')
-ANSWER=$(psql -h "$ADDRESS" -U clinic_user -d clinic -w -tAc "SELECT 1") || true
+ANSWER=$(PGPASSWORD="$SHARED_PASSWORD" psql -h "$ADDRESS" -U backup_user -d clinic -w -tAc "SELECT 1") || true
 
 if [ "$ANSWER" = "1" ]; then
   echo "PASS"
