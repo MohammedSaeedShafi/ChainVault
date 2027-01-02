@@ -30,7 +30,7 @@ lab.env
 flags.txt
 build-chainvault-*
 configuration.json
-
+workadventure/upstream/
 
 
 #these are the clinic data that is the details of doctors,patients and appointments and we obtain it when we run gen_data.py
