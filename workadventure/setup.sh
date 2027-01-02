@@ -1,5 +1,11 @@
 #!/bin/bash
 # Sets up the WorkAdventure + Kali VM integration (powershell_lab map).
+#
+# Prerequisites (not installed by this script): Docker + docker-compose, git,
+# virsh/libvirt with the Kali VM already defined, websockify + noVNC system-wide
+# (/usr/share/novnc), internet access, and sudo (for /etc/hosts and virsh).
+# VM defaults to "chainvault-kali"; override with KALI_VM_NAME=... if yours differs.
+#
 # Clones the professor's workadventure/maps repos 
 
 set -euo pipefail
@@ -43,10 +49,11 @@ if [[ ! -e /usr/share/novnc/index.html ]]; then
 fi
 
 
+KALI_VM_NAME="${KALI_VM_NAME:-chainvault-kali}"
 sudo virsh net-start chainvaultteam 2>/dev/null || true
-sudo virsh start kali 2>/dev/null || true
+sudo virsh start "$KALI_VM_NAME" 2>/dev/null || true
 
-VNC_DISPLAY=$(sudo virsh vncdisplay kali)
+VNC_DISPLAY=$(sudo virsh vncdisplay "$KALI_VM_NAME")
 DISPLAY_NUM="${VNC_DISPLAY##*:}"
 VNC_PORT=$((5900 + DISPLAY_NUM))
 
