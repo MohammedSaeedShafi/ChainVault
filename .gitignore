@@ -28,6 +28,7 @@ files/ca/suasploitable_ca.*
 # Build secrets and flags,never commit
 lab.env
 flags.txt
+<<<<<<< HEAD
 build-chainvault-*
 configuration.json
 
@@ -41,3 +42,4 @@ notes.csv
 prescriptions.csv
 sessions.csv
 waiting_room.csv
+build-chainvault-basic/
