@@ -11,7 +11,7 @@ fail () {
 [ -e /dev/kvm ] || fail "kvm not found"
 grep -qw avx /proc/cpuinfo || fail "avx not found"
 
-for tool in packer qemu-system-x86_64 qemu-img virsh; do
+for tool in packer qemu-system-x86_64 qemu-img virsh openssl; do
     command -v "$tool" >/dev/null || fail "not found $tool"
 done
 
@@ -30,6 +30,8 @@ SHARED_DIR=$MAIN_DIR/shared
 virsh dominfo "$KALI_NAME" >/dev/null 2>&1 && fail "kali exists"
 virsh dominfo "$VM_NAME" >/dev/null 2>&1 && fail "VM exists"
 mkdir -p "$MAIN_DIR"
+[ -f files/ca/suasploitable_ca.crt ] || (cd files/ca && bash ca.sh)
+[ -f files/ca/suasploitable_ca.crt ] || fail "ca certificate not found"
 [ -n "$(packer plugins installed)" ] || packer plugins install github.com/hashicorp/qemu
 
 packer build -var output_directory="$CHAIN_DIR" chainvault.pkr.hcl
