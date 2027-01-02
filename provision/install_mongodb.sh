@@ -20,6 +20,11 @@ exit 1;}
 #mem_tuning
 mongo_conf=/etc/mongod.conf
 sed -i '/^  dbPath:/a\  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 0.5' "$mongo_conf"
+if ! grep -q "cacheSizeGB: 0.5" "$mongo_conf";
+then echo "mongodb cacheSizeGB not specified:mem_tuning"
+exit 1 
+fi
+
 #starts mongodb after every reboot and restarts
 systemctl enable mongod
 systemctl restart mongod

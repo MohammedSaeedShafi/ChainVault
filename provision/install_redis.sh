@@ -21,5 +21,10 @@ sudo sed -i 's/^protected-mode yes/protected-mode no/' /etc/redis/redis.conf
 #mem_tuning 
 redis_conf=/etc/redis/redis.conf
 echo "maxmemory 128MB" >> "$redis_conf"
+
+if ! grep -q "maxmemory 128MB" "$redis_conf";
+then echo "redis max memory is not specified:mem_tuning"
+exit 1 
+fi
 #Restart Redis
 sudo systemctl restart redis-server
